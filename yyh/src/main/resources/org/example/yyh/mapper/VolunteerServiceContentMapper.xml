@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.VolunteerServiceContentMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.VolunteerServiceContent">
+            <id property="id" column="id" />
+            <result property="volunteerUserId" column="volunteer_user_id" />
+            <result property="serviceTypeId" column="service_type_id" />
+            <result property="serviceContentId" column="service_content_id" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,volunteer_user_id,service_type_id,service_content_id,create_time,update_time
+    </sql>
+</mapper>

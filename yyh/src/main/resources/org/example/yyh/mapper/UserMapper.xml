@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.User">
+            <id property="id" column="id" />
+            <result property="username" column="username" />
+            <result property="password" column="password" />
+            <result property="salt" column="salt" />
+            <result property="name" column="name" />
+            <result property="mobile" column="mobile" />
+            <result property="mail" column="mail" />
+            <result property="openId" column="open_id" />
+            <result property="avatar" column="avatar" />
+            <result property="roles" column="roles" />
+            <result property="status" column="status" />
+            <result property="communityName" column="community_name" />
+            <result property="fontBigFlag" column="font_big_flag" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="defaultAddress" column="defaultAddress" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,username,password,salt,name,mobile,
+        mail,open_id,avatar,roles,status,
+        community_name,font_big_flag,create_time,update_time
+    </sql>
+    <select id="getUserPage" resultMap="BaseResultMap">
+        SELECT t1.*,CONCAT(t2.detailed_address,t2.house_num) defaultAddress FROM user t1
+                                                                                     left JOIN user_address t2 on t1.id = t2.user_id
+        WHERE (t2.default_flag = 1 or t2.default_flag is NULL)
+        <if test="mobile != null and mobile != ''">
+            and t1.mobile like CONCAT('%',#{mobile},'%')
+        </if>
+    </select>
+</mapper>

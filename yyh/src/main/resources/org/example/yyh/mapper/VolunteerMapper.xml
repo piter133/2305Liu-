@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.VolunteerMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.Volunteer">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="name" column="name" />
+            <result property="sex" column="sex" />
+            <result property="nation" column="nation" />
+            <result property="age" column="age" />
+            <result property="idCard" column="id_card" />
+            <result property="mobile" column="mobile" />
+            <result property="address" column="address" />
+            <result property="serviceStartHour" column="service_start_hour" />
+            <result property="serviceEndHour" column="service_end_hour" />
+            <result property="star" column="star" />
+            <result property="cumulativeDuration" column="cumulative_duration" />
+            <result property="cumulativeSingular" column="cumulative_singular" />
+            <result property="certificateFlag" column="certificate_flag" />
+            <result property="weekendsTakeOrders" column="weekends_take_orders" />
+            <result property="idCardFrontImage" column="id_card_front_image" />
+            <result property="idCardBackImage" column="id_card_back_image" />
+            <result property="idCardHolderImage" column="id_card_holder_image" />
+            <result property="auditStatus" column="audit_status" />
+            <result property="source" column="source" />
+            <result property="createUserId" column="create_user_id" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <resultMap id="VolunteerVOResultMap" type="org.example.yyh.vo.VolunteerVO">
+        <id property="id" column="id" />
+        <result property="userId" column="userId" />
+        <result property="name" column="name" />
+        <result property="sex" column="sex" />
+        <result property="nation" column="nation" />
+        <result property="age" column="age" />
+        <result property="idCard" column="idCard" />
+        <result property="mobile" column="mobile" />
+        <result property="address" column="address" />
+        <result property="star" column="star" />
+        <result property="cumulativeDuration" column="cumulativeDuration" />
+        <result property="cumulativeSingular" column="cumulativeSingular" />
+        <result property="certificateFlag" column="certificateFlag" />
+        <result property="weekendsTakeOrders" column="weekendsTakeOrders" />
+
+        <result property="serviceStartHour" column="serviceStartHour" />
+        <result property="serviceEndHour" column="serviceEndHour" />
+        <result property="idCardFrontImage" column="idCardFrontImage" />
+        <result property="idCardBackImage" column="idCardBackImage" />
+        <result property="idCardHolderImage" column="idCardHolderImage" />
+
+        <result property="auditStatus" column="auditStatus" />
+        <result property="source" column="source" />
+        <result property="createUserId" column="createUserId" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="complaints" column="complaints" />
+        <result property="serviceTypeId" column="serviceTypeId" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="serviceType" column="serviceType" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="serviceContentId" column="serviceContentId" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="serviceContent" column="serviceContent" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="certificateImage" column="certificateImage" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,name,sex,nation,age,
+        id_card,mobile,address,service_start_hour,service_end_hour,
+        star,cumulative_duration,cumulative_singular,certificate_flag,weekends_take_orders,
+        id_card_front_image,id_card_back_image,id_card_holder_image,audit_status,source,
+        create_user_id,create_time,update_time
+    </sql>
+    <select id="selectVolunteerPageWithAllDetails" resultMap="VolunteerVOResultMap">
+
+        SELECT
+        v.id,
+        v.user_id AS userId,
+        v.name,
+        v.mobile,
+        v.age,
+        v.star,
+        v.cumulative_duration AS cumulativeDuration,
+        v.cumulative_singular AS cumulativeSingular,
+        v.certificate_flag AS certificateFlag,
+        v.audit_status AS auditStatus,
+        v.sex,
+        v.nation,
+        v.id_card AS idCard,
+        v.address,
+        v.weekends_take_orders AS weekendsTakeOrders,
+        '0' AS complaints,
+
+        (SELECT JSON_ARRAYAGG(service_type_id)
+        FROM (SELECT DISTINCT vsc.service_type_id
+        FROM volunteer_service_content vsc
+        WHERE vsc.volunteer_user_id = v.user_id) AS tmp) AS serviceTypeId,
+        (SELECT JSON_ARRAYAGG(name)
+        FROM (SELECT DISTINCT st.`name`
+        FROM volunteer_service_content vsc
+        left join service_type st on vsc.service_type_id = st.id
+        WHERE vsc.volunteer_user_id = v.user_id and st.`name` is not null) AS tmp) AS serviceType,
+
+        (SELECT JSON_ARRAYAGG(service_content_id)
+        FROM (SELECT DISTINCT vsc.service_content_id
+        FROM volunteer_service_content vsc
+        WHERE vsc.volunteer_user_id = v.user_id) AS tmp) AS serviceContentId,
+
+        (SELECT JSON_ARRAYAGG(service_content_name)
+        FROM (SELECT DISTINCT sc.service_content_name
+        FROM volunteer_service_content vsc
+        left join service_content sc on vsc.service_content_id = sc.service_content_id
+        WHERE vsc.volunteer_user_id = v.user_id and sc.service_content_name is not null) AS tmp) AS serviceContent,
+
+        (SELECT JSON_ARRAYAGG(
+        CASE
+        WHEN vi.certificate_image IS NOT NULL AND vi.certificate_image LIKE 'data:image%'
+        THEN CONCAT('/cached-files/', vi.id, '.png')
+        ELSE vi.certificate_image
+        END
+        )
+        FROM volunteer_images vi
+        WHERE vi.volunteer_id = v.id) AS certificateImage
+
+        FROM volunteer v
+        <where>
+            <if test="query.name != null and query.name != ''">
+                AND v.name LIKE CONCAT('%', #{query.name}, '%')
+            </if>
+            <if test="query.auditStatus != null">
+                AND v.audit_status = #{query.auditStatus}
+            </if>
+            <if test="query.mobile != null and query.mobile != ''">
+                AND v.mobile LIKE CONCAT('%', #{query.mobile}, '%')
+            </if>
+        </where>
+        ORDER BY v.create_time DESC
+
+    </select>
+    <select id="getVolunteerDetailsById" resultMap="VolunteerVOResultMap">
+        SELECT
+        v.id,
+        v.user_id AS userId,
+        v.name,
+        v.mobile,
+        v.age,
+        v.star,
+        v.cumulative_duration AS cumulativeDuration,
+        v.cumulative_singular AS cumulativeSingular,
+        v.certificate_flag AS certificateFlag,
+        v.audit_status AS auditStatus,
+        v.sex,
+        v.nation,
+        v.id_card AS idCard,
+        v.id_card_front_image AS idCardFrontImage,
+        v.id_card_back_image AS idCardBackImage,
+        v.id_card_holder_image AS idCardHolderImage,
+        v.service_start_hour AS serviceStartHour,
+        v.service_end_hour AS serviceEndHour,
+        v.address,
+        v.weekends_take_orders AS weekendsTakeOrders,
+        '0' AS complaints,
+
+        (SELECT JSON_ARRAYAGG(service_type_id)
+        FROM (SELECT DISTINCT vsc.service_type_id
+        FROM volunteer_service_content vsc
+        WHERE vsc.volunteer_user_id = v.user_id) AS tmp) AS serviceTypeId,
+        (SELECT JSON_ARRAYAGG(name)
+        FROM (SELECT DISTINCT st.`name`
+        FROM volunteer_service_content vsc
+        left join service_type st on vsc.service_type_id = st.id
+        WHERE vsc.volunteer_user_id = v.user_id and st.`name` is not null) AS tmp) AS serviceType,
+
+        (SELECT JSON_ARRAYAGG(service_content_id)
+        FROM (SELECT DISTINCT vsc.service_content_id
+        FROM volunteer_service_content vsc
+        WHERE vsc.volunteer_user_id = v.user_id) AS tmp) AS serviceContentId,
+
+        (SELECT JSON_ARRAYAGG(service_content_name)
+        FROM (SELECT DISTINCT sc.service_content_name
+        FROM volunteer_service_content vsc
+        left join service_content sc on vsc.service_content_id = sc.service_content_id
+        WHERE vsc.volunteer_user_id = v.user_id and sc.service_content_name is not null) AS tmp) AS serviceContent,
+
+        (SELECT JSON_ARRAYAGG(
+        CASE
+        WHEN vi.certificate_image IS NOT NULL AND vi.certificate_image LIKE 'data:image%'
+        THEN vi.certificate_image
+        ELSE vi.certificate_image
+        END
+        )
+        FROM volunteer_images vi
+        WHERE vi.volunteer_id = v.id) AS certificateImage
+
+        FROM volunteer v
+        WHERE v.id = #{id}
+    </select>
+</mapper>

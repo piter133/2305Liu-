@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.OrderServiceDataMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.OrderServiceData">
+            <id property="id" column="id" />
+            <result property="orderId" column="order_id" />
+            <result property="bloodPressure" column="blood_pressure" />
+            <result property="bloodGlucose" column="blood_glucose" />
+            <result property="bloodFat" column="blood_fat" />
+            <result property="heartRate" column="heart_rate" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,order_id,blood_pressure,blood_glucose,blood_fat,heart_rate,
+        create_time,update_time
+    </sql>
+</mapper>

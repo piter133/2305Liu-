@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.ArchiveMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.Archive">
+            <id property="id" column="id" />
+            <result property="name" column="name" />
+            <result property="sex" column="sex" />
+            <result property="age" column="age" />
+            <result property="idCard" column="id_card" />
+            <result property="mobile" column="mobile" />
+            <result property="neighborhood" column="neighborhood" />
+            <result property="address" column="address" />
+            <result property="residentialStatus" column="residential_status" />
+            <result property="selfCareSituation" column="self_care_situation" />
+            <result property="allergicDrugs" column="allergic_drugs" />
+            <result property="pastMedicalHistory" column="past_medical_history" />
+            <result property="medicalInsurance" column="medical_insurance" />
+            <result property="maritalStatus" column="marital_status" />
+            <result property="createUserId" column="create_user_id" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,sex,age,id_card,mobile,
+        neighborhood,address,residential_status,self_care_situation,allergic_drugs,
+        past_medical_history,medical_insurance,marital_status,create_user_id,create_time,
+        update_time
+    </sql>
+</mapper>

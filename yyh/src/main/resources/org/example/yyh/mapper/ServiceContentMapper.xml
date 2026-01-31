@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.ServiceContentMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.ServiceContent">
+            <id property="serviceContentId" column="service_content_id" />
+            <result property="serviceContentName" column="service_content_name" />
+            <result property="serviceTypeId" column="service_type_id" />
+            <result property="sequence" column="sequence" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        service_content_id,service_content_name,service_type_id,sequence
+    </sql>
+</mapper>

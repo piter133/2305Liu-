@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.TblUserMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.TblUser">
+            <id property="id" column="id" />
+            <result property="name" column="name" />
+            <result property="age" column="age" />
+            <result property="email" column="email" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,age,email
+    </sql>
+    <select id="selectPageVo" resultType="org.example.yyh.domain.TblUser">
+        SELECT <include refid="Base_Column_List"></include> FROM tbl_user WHERE age > # {age}
+    </select>
+</mapper>

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.OrderInfoMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.OrderInfo">
+            <id property="id" column="id" />
+            <result property="code" column="code" />
+            <result property="orderUserId" column="order_user_id" />
+            <result property="orderInfoDetailsId" column="order_info_details_id" />
+            <result property="serviceId" column="service_id" />
+            <result property="serviceObjectName" column="service_object_name" />
+            <result property="contactName" column="contact_name" />
+            <result property="contactMobile" column="contact_mobile" />
+            <result property="contactAddress" column="contact_address" />
+            <result property="note" column="note" />
+            <result property="serviceStartTime" column="service_start_time" />
+            <result property="serviceEndTime" column="service_end_time" />
+            <result property="volunteerType" column="volunteer_type" />
+            <result property="volunteerUserId" column="volunteer_user_id" />
+            <result property="orderTime" column="order_time" />
+            <result property="orderAmount" column="order_amount" />
+            <result property="paymentMethod" column="payment_method" />
+            <result property="paymentStatus" column="payment_status" />
+            <result property="paymentTime" column="payment_time" />
+            <result property="orderTakingTime" column="order_taking_time" />
+            <result property="signInTime" column="sign_in_time" />
+            <result property="signOutTime" column="sign_out_time" />
+            <result property="complaintFlag" column="complaint_flag" />
+            <result property="revisitStatus" column="revisit_status" />
+            <result property="revisitRecord" column="revisit_record" />
+            <result property="complaintFlag" column="complaint_flag" />
+            <result property="revisitRecord" column="revisit_record" />
+            <result property="status" column="status" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <resultMap id="OrderInfoVOResultMap" type="org.example.yyh.vo.OrderInfoVO">
+        <!-- OrderInfo 基本字段映射 -->
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="order_user_id" property="orderUserId"/>
+        <result column="volunteer_user_id" property="volunteerUserId"/>
+        <result column="service_object_name" property="serviceObjectName"/>
+        <result column="order_info_details_id" property="orderInfoDetailsId"/>
+        <result column="order_amount" property="orderAmount"/>
+        <result column="contact_name" property="contactName"/>
+        <result column="contact_mobile" property="contactMobile"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="payment_status" property="paymentStatus"/>
+        <result column="payment_method" property="paymentMethod"/>
+        <result column="payment_time" property="paymentTime"/>
+        <result column="status" property="status"/>
+        <result column="sign_out_time" property="signOutTime"/>
+        <result column="revisit_status" property="revisitStatus"/>
+        <result column="revisit_record" property="revisitRecord"/>
+        <result column="complaint_flag" property="complaintFlag"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+
+        <!-- 志愿者信息 -->
+        <result column="volunteer_name" property="volunteerName"/>
+        <result column="volunteer_mobile" property="volunteerMobile"/>
+
+        <!-- 订单详情信息 -->
+        <result column="service_content" property="serviceContent"/>
+        <result column="service_type" property="serviceType"/>
+        <result column="introduction" property="introduction"/>
+        <result column="details" property="details"/>
+        <result column="promotional_image" property="promotionalImage"/>
+        <result column="price" property="price"/>
+
+        <!-- 订单评价信息 -->
+        <association property="orderServiceEvaluate"
+                     javaType="org.example.yyh.domain.OrderServiceEvaluate">
+            <id column="evaluate_id" property="id"/>
+            <result column="comment" property="comment"/>
+            <result column="level" property="level"/>
+            <result column="evaluate_create_time" property="createTime"/>
+        </association>
+
+        <!-- 订单体检数据 -->
+        <association property="orderServiceData"
+                     javaType="org.example.yyh.domain.OrderServiceData">
+            <id column="data_id" property="id"/>
+            <result column="blood_pressure" property="bloodPressure"/>
+            <result column="blood_glucose" property="bloodGlucose"/>
+            <result column="heart_rate" property="heartRate"/>
+            <result column="blood_fat" property="bloodFat"/>
+            <result column="data_create_time" property="createTime"/>
+        </association>
+
+        <!-- 订单服务图片列表 -->
+        <collection property="imageList"
+                    ofType="org.example.yyh.domain.OrderServiceImage">
+            <id column="image_id" property="id"/>
+            <result column="image" property="image"/>
+            <result column="image_create_time" property="createTime"/>
+        </collection>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,code,order_user_id,order_info_details_id,service_id,service_object_name,
+        contact_name,contact_mobile,contact_address,note,service_start_time,
+        service_end_time,volunteer_type,volunteer_user_id,order_time,order_amount,
+        payment_method,payment_status,payment_time,order_taking_time,sign_in_time,
+        sign_out_time,complaint_flag,revisit_status,revisit_record,status,
+        create_time,update_time
+    </sql>
+    <select id="getOrderInfoPage" resultMap="OrderInfoVOResultMap">
+        SELECT
+            oi.id,
+            oi.code,
+            oi.order_user_id,
+            oi.service_object_name,
+            oi.volunteer_user_id,
+            oi.order_info_details_id,
+            oi.order_amount,
+            oi.contact_name,
+            oi.contact_mobile,
+            oi.order_time,
+            oi.payment_status,
+            oi.payment_method,
+            oi.payment_time,
+            oi.status,
+            oi.sign_out_time,
+            oi.revisit_status,
+            oi.revisit_record,
+            oi.complaint_flag,
+            oi.create_time,
+            oi.update_time,
+            /* 其他order_info字段 */
+
+            /* 志愿者信息 */
+            v.name AS volunteer_name,
+            v.mobile AS volunteer_mobile,
+
+            /* 订单详情信息 */
+            oid.service_content,
+            oid.service_type,
+            oid.introduction,
+            oid.details,
+            oid.promotional_image,
+            oid.price,
+
+            /* 评价信息 */
+            ose.id AS evaluate_id,
+            ose.`comment`,
+            ose.`level`,
+            ose.create_time AS evaluate_create_time
+
+        FROM order_info oi
+                 LEFT JOIN volunteer v ON oi.volunteer_user_id = v.user_id
+                 LEFT JOIN order_info_details oid ON oi.id = oid.order_id
+                 LEFT JOIN order_service_evaluate ose ON oi.id = ose.order_id
+        <where>
+
+            <if test="query.status != null and query.status != 0">
+                AND oi.status = #{query.status}
+            </if>
+            <if test="query.contactMobile != null and query.contactMobile != ''">
+                AND oi.contact_mobile LIKE CONCAT('%', #{query.contactMobile}, '%')
+            </if>
+            <if test="query.contactName != null and query.contactName != ''">
+                AND oi.contact_name LIKE CONCAT('%', #{query.contactName}, '%')
+            </if>
+            <if test="query.code != null and query.code != ''">
+                AND oi.code LIKE CONCAT('%', #{query.code}, '%')
+            </if>
+            <if test="query.volunteerName != null and query.volunteerName != ''">
+                AND v.name LIKE CONCAT('%', #{query.volunteerName}, '%')
+            </if>
+            <if test="query.volunteerMobile != null and query.volunteerMobile != ''">
+                AND v.mobile LIKE CONCAT('%', #{query.volunteerMobile}, '%')
+            </if>
+            <if test="query.serviceType != null and query.serviceType != ''">
+                AND oid.service_type = #{query.serviceType}
+            </if>
+            <if test="query.orderDate != null and query.orderDate != ''">
+                AND DATE(oi.order_time) = #{query.orderDate}
+            </if>
+
+            <if test="query.orderTime != null and query.orderTime != ''">
+                AND TIME(oi.order_time) BETWEEN SUBSTRING_INDEX(#{query.orderTime}, '-', 1) AND SUBSTRING_INDEX(#{query.orderTime}, '-', -1)
+            </if>
+        </where>
+
+        ORDER BY oi.create_time DESC
+    </select>
+    <select id="getOrderInfoDetail" resultMap="OrderInfoVOResultMap">
+        SELECT
+            oi.id,
+            oi.code,
+            oi.order_user_id,
+            oi.service_object_name,
+            oi.volunteer_user_id,
+            oi.order_info_details_id,
+            oi.order_amount,
+            oi.contact_name,
+            oi.contact_mobile,
+            oi.order_time,
+            oi.payment_status,
+            oi.payment_method,
+            oi.payment_time,
+            oi.status,
+            oi.sign_out_time,
+            oi.revisit_status,
+            oi.revisit_record,
+            oi.complaint_flag,
+            oi.create_time,
+            oi.update_time,
+            /* 志愿者信息 */
+            v.name AS volunteer_name,
+            v.mobile AS volunteer_mobile,
+
+            /* 订单详情信息 */
+            oid.service_content,
+            oid.service_type,
+            oid.introduction,
+            oid.details,
+            oid.promotional_image,
+            oid.price,
+
+            /* 评价信息 */
+            ose.id AS evaluate_id,
+            ose.comment,
+            ose.level,
+            ose.create_time AS evaluate_create_time,
+
+            /* 体检数据信息 */
+            osd.id AS data_id,
+            osd.blood_pressure,
+            osd.blood_glucose,
+            osd.heart_rate,
+            osd.blood_fat,
+            osd.create_time AS data_create_time,
+
+            /* 服务图片信息 */
+            osi.id AS image_id,
+            osi.image,
+            osi.create_time AS image_create_time
+
+        FROM order_info oi
+                 LEFT JOIN volunteer v ON oi.volunteer_user_id = v.user_id
+                 LEFT JOIN order_info_details oid ON oi.id = oid.order_id
+                 LEFT JOIN order_service_evaluate ose ON oi.id = ose.order_id
+                 LEFT JOIN order_service_data osd ON oi.id = osd.order_id
+                 LEFT JOIN order_service_image osi ON oi.id = osi.order_id
+        WHERE oi.id = #{id}
+    </select>
+</mapper>

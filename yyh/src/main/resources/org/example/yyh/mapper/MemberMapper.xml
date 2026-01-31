@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.MemberMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.Member">
+            <id property="id" column="id" />
+            <result property="name" column="name" />
+            <result property="address" column="address" />
+            <result property="vip" column="vip" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,address,vip
+    </sql>
+    <select id="selectPageVo" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"></include> FROM t_member
+        <where>
+            <if test="address != null" >
+                and address like concat('%',#{address},'%')
+            </if>
+        </where>
+    </select>
+    <select id="selectAll" resultType="org.example.yyh.domain.Member">
+        SELECT <include refid="Base_Column_List"></include> FROM t_member
+    </select>
+</mapper>

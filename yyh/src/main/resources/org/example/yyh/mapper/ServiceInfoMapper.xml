@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.yyh.mapper.ServiceInfoMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.yyh.domain.ServiceInfo">
+            <id property="id" column="id" />
+            <result property="serviceTypeId" column="service_type_id" />
+            <result property="serviceContentId" column="service_content_id" />
+            <result property="introduction" column="introduction" />
+            <result property="details" column="details" jdbcType="VARCHAR"/>
+            <result property="promotionalImage" column="promotional_image" />
+            <result property="promotionalLogo" column="promotional_logo" />
+            <result property="price" column="price" />
+            <result property="volunteerOpenFlag" column="volunteer_open_flag" />
+            <result property="certificateFlag" column="certificate_flag" />
+            <result property="status" column="status" />
+            <result property="createUserId" column="create_user_id" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="serviceType" column="serviceType" />
+            <result property="serviceContent" column="serviceContent" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,service_type_id,service_content_id,introduction,details,promotional_image,
+        promotional_logo,price,volunteer_open_flag,certificate_flag,status,
+        create_user_id,create_time,update_time
+    </sql>
+    <select id="getServiceInfoPage" resultMap="BaseResultMap">SELECT t1.*,t2.`name` serviceType,t3.service_content_name serviceContent FROM service_info t1
+                                                                                                                                                                      left JOIN service_type t2 on t1.service_type_id = t2.id
+                                                                                                                                                                      left JOIN service_content t3 on t1.service_content_id = t3.service_content_id</select>
+    <select id="getServiceInfoById" resultMap="BaseResultMap">
+        SELECT t1.*,t2.`name` serviceType,t3.service_content_name serviceContent FROM service_info t1
+                                                                                          left JOIN service_type t2 on t1.service_type_id = t2.id
+                                                                                          left JOIN service_content t3 on t1.service_content_id = t3.service_content_id
+        WHERE t1.id = #{serviceInfoId}
+    </select>
+</mapper>
